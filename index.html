@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>LeaveFlow — App Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-mark">🌿</div>
+            <div class="logo-text">Leave<span>Flow</span></div>
+        </div>
+
+        <div class="sidebar-user" onclick="navigate('profile')">
+            <div class="avatar">MJ</div>
+            <div class="user-info">
+                <div class="user-name">Marko Janković</div>
+                <div class="user-role">Software Engineer</div>
+            </div>
+            <div class="user-chevron">›</div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Main</div>
+            <div class="nav-item active" id="nav-dashboard" onclick="navigate('dashboard')">
+                <span class="nav-icon">⊞</span> Dashboard
+            </div>
+            <div class="nav-item" id="nav-ai" onclick="navigate('ai')">
+                <span class="nav-icon">✦</span> AI Assistant
+                <span class="nav-badge">New</span>
+            </div>
+            <div class="nav-item" id="nav-calendar" onclick="navigate('calendar')">
+                <span class="nav-icon">◫</span> Calendar
+            </div>
+            <div class="nav-item" id="nav-requests" onclick="navigate('requests')">
+                <span class="nav-icon">◈</span> My Requests
+            </div>
+
+            <div class="nav-section-label">Management</div>
+            <div class="nav-item" id="nav-manager" onclick="navigate('manager')">
+                <span class="nav-icon">◉</span> Team Requests
+                <span class="nav-badge amber">3</span>
+            </div>
+            <div class="nav-item" id="nav-team" onclick="navigate('team')">
+                <span class="nav-icon">◌</span> Team Overview
+            </div>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="nav-item" onclick="navigate('profile')">
+                <span class="nav-icon">◎</span> My Profile
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">⚙</span> Settings
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-title" id="topbar-title">Dashboard <span>/ Overview</span></div>
+            <div class="topbar-actions">
+                <div class="icon-btn" onclick="toggleNotif()" data-tip="Notifications">
+                    🔔<div class="notif-dot"></div>
+                </div>
+                <div class="icon-btn" data-tip="Help">❓</div>
+                <button class="btn btn-primary" onclick="openModal()">+ New Request</button>
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <div class="screen active" id="screen-dashboard">
+                <div class="grid-4">
+                    <div class="stat-card blue">
+                        <div class="stat-val">18</div>
+                        <div class="stat-label">Vacation days left</div>
+                        <div class="stat-delta delta-up">of 25</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-val">3</div>
+                        <div class="stat-label">Sick days used</div>
+                        <div class="stat-delta delta-dn">+1 this month</div>
+                    </div>
+                    <div class="stat-card amber">
+                        <div class="stat-val">1</div>
+                        <div class="stat-label">Pending requests</div>
+                        <div class="stat-delta delta-dn">awaiting</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val">Jul 14</div>
+                        <div class="stat-label">Next approved leave</div>
+                        <div class="stat-delta delta-up">5 days</div>
+                    </div>
+                </div>
+
+                <div class="grid-main">
+                    <!-- LEFT -->
+                    <div style="display:flex;flex-direction:column;gap:16px">
+
+                        <!-- Balance card -->
+                        <div class="balance-card">
+                            <div class="card-header" style="margin-bottom:0">
+                                <div>
+                                    <div class="card-title">Leave Balance 2025</div>
+                                    <div style="font-size:12px;color:var(--text2);margin-top:2px">7 days taken · 18 remaining</div>
+                                </div>
+                                <div class="donut-wrap">
+                                    <svg width="90" height="90" viewBox="0 0 90 90">
+                                        <circle cx="45" cy="45" r="36" fill="none" stroke="var(--surface2)" stroke-width="8"/>
+                                        <circle cx="45" cy="45" r="36" fill="none" stroke="url(#grad1)" stroke-width="8"
+                                                stroke-dasharray="226" stroke-dashoffset="63" stroke-linecap="round"/>
+                                        <defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#4f6ef7"/><stop offset="100%" stop-color="#7c3aed"/>
+                                        </linearGradient></defs>
+                                    </svg>
+                                    <div class="donut-center">
+                                        <div class="donut-val">72%</div>
+                                        <div class="donut-sub">left</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="balance-types">
+                                <div class="balance-row">
+                                    <div class="balance-label">Vacation</div>
+                                    <div class="balance-bar-wrap"><div class="balance-bar bar-blue" style="width:72%"></div></div>
+                                    <div class="balance-count">18d</div>
+                                </div>
+                                <div class="balance-row">
+                                    <div class="balance-label">Sick leave</div>
+                                    <div class="balance-bar-wrap"><div class="balance-bar bar-green" style="width:85%"></div></div>
+                                    <div class="balance-count">17d</div>
+                                </div>
+                                <div class="balance-row">
+                                    <div class="balance-label">Personal</div>
+                                    <div class="balance-bar-wrap"><div class="balance-bar bar-amber" style="width:100%"></div></div>
+                                    <div class="balance-count">5d</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- My requests -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Recent Requests</div>
+                                <span class="card-action" onclick="navigate('requests')">View all →</span>
+                            </div>
+                            <div class="requests-list">
+                                <div class="req-row">
+                                    <div class="req-avatar" style="background:linear-gradient(135deg,#4f6ef7,#7c3aed)">MJ</div>
+                                    <div><div class="req-name">Summer Vacation</div><div class="req-type">Annual leave</div></div>
+                                    <div class="req-dates">Jul 14 – Jul 18</div>
+                                    <div class="req-days">5 days</div>
+                                    <span class="badge badge-approved">Approved</span>
+                                </div>
+                                <div class="req-row">
+                                    <div class="req-avatar" style="background:linear-gradient(135deg,#4f6ef7,#7c3aed)">MJ</div>
+                                    <div><div class="req-name">Dentist Appointment</div><div class="req-type">Sick leave</div></div>
+                                    <div class="req-dates">Jun 3 – Jun 3</div>
+                                    <div class="req-days">1 day</div>
+                                    <span class="badge badge-approved">Approved</span>
+                                </div>
+                                <div class="req-row">
+                                    <div class="req-avatar" style="background:linear-gradient(135deg,#4f6ef7,#7c3aed)">MJ</div>
+                                    <div><div class="req-name">Family Event</div><div class="req-type">Personal</div></div>
+                                    <div class="req-dates">Aug 20 – Aug 22</div>
+                                    <div class="req-days">3 days</div>
+                                    <span class="badge badge-pending">Pending</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT -->
+                    <div style="display:flex;flex-direction:column;gap:16px">
+                        <!-- Mini calendar -->
+                        <div class="card">
+                            <div class="cal-nav">
+                                <button class="cal-nav-btn">‹</button>
+                                <div class="cal-month">July 2025</div>
+                                <button class="cal-nav-btn">›</button>
+                            </div>
+                            <div class="cal-grid">
+                                <div class="cal-header-cell">Mo</div>
+                                <div class="cal-header-cell">Tu</div>
+                                <div class="cal-header-cell">We</div>
+                                <div class="cal-header-cell">Th</div>
+                                <div class="cal-header-cell">Fr</div>
+                                <div class="cal-header-cell">Sa</div>
+                                <div class="cal-header-cell">Su</div>
+                                <!-- Row 1 -->
+                                <div class="cal-cell other-month">30</div>
+                                <div class="cal-cell today">1</div>
+                                <div class="cal-cell">2</div>
+                                <div class="cal-cell">3</div>
+                                <div class="cal-cell">4</div>
+                                <div class="cal-cell has-leave">5</div>
+                                <div class="cal-cell has-leave">6</div>
+                                <!-- Row 2 -->
+                                <div class="cal-cell">7</div>
+                                <div class="cal-cell">8</div>
+                                <div class="cal-cell">9</div>
+                                <div class="cal-cell">10</div>
+                                <div class="cal-cell">11</div>
+                                <div class="cal-cell">12</div>
+                                <div class="cal-cell">13</div>
+                                <!-- Row 3 -->
+                                <div class="cal-cell leave-day">14</div>
+                                <div class="cal-cell leave-day">15</div>
+                                <div class="cal-cell leave-day">16</div>
+                                <div class="cal-cell leave-day">17</div>
+                                <div class="cal-cell leave-day">18</div>
+                                <div class="cal-cell">19</div>
+                                <div class="cal-cell">20</div>
+                                <!-- Row 4 -->
+                                <div class="cal-cell">21</div>
+                                <div class="cal-cell">22</div>
+                                <div class="cal-cell">23</div>
+                                <div class="cal-cell">24</div>
+                                <div class="cal-cell">25</div>
+                                <div class="cal-cell">26</div>
+                                <div class="cal-cell">27</div>
+                                <!-- Row 5 -->
+                                <div class="cal-cell pending-day">28</div>
+                                <div class="cal-cell pending-day">29</div>
+                                <div class="cal-cell pending-day">30</div>
+                                <div class="cal-cell pending-day">31</div>
+                                <div class="cal-cell other-month">1</div>
+                                <div class="cal-cell other-month">2</div>
+                                <div class="cal-cell other-month">3</div>
+                            </div>
+                            <div style="display:flex;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+                                <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text2)"><span style="width:10px;height:10px;border-radius:2px;background:rgba(16,185,129,.12);display:inline-block"></span>Approved</div>
+                                <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text2)"><span style="width:10px;height:10px;border-radius:2px;background:var(--amber-bg);display:inline-block"></span>Pending</div>
+                            </div>
+                        </div>
+
+                        <!-- Who's away today -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Away Today</div>
+                                <span style="font-size:12px;background:var(--red-bg);color:var(--red);padding:2px 8px;border-radius:20px;font-weight:600">2 out</span>
+                            </div>
+                            <div style="display:flex;flex-direction:column;gap:8px">
+                                <div style="display:flex;align-items:center;gap:10px;padding:8px;background:var(--surface2);border-radius:var(--radius-sm)">
+                                    <div class="req-avatar" style="background:linear-gradient(135deg,#10b981,#059669);width:28px;height:28px;font-size:10px">AN</div>
+                                    <div><div style="font-size:12px;font-weight:600">Ana Nikolić</div><div style="font-size:11px;color:var(--text2)">Vacation · back Jul 8</div></div>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:10px;padding:8px;background:var(--surface2);border-radius:var(--radius-sm)">
+                                    <div class="req-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706);width:28px;height:28px;font-size:10px">SP</div>
+                                    <div><div style="font-size:12px;font-weight:600">Stefan Popović</div><div style="font-size:11px;color:var(--text2)">Sick leave</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--  AI ASSISTAN -->
+            <div class="screen" id="screen-ai">
+                <div class="chat-layout">
+                    <div class="chat-main">
+                        <div class="chat-topbar">
+                            <div class="ai-avatar">✦</div>
+                            <div>
+                                <div class="ai-name">LeaveFlow Assistant</div>
+                                <div class="ai-status">Online · Ready to help</div>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="msg ai">
+                                <div class="msg-bubble">
+                                    Hi Marko! I'm your LeaveFlow assistant. I can help you check your balance, submit requests, or answer anything about company leave policy.<br><br>What can I do for you today?
+                                </div>
+                                <div class="msg-time">Today, 09:00</div>
+                            </div>
+                            <div class="msg user">
+                                <div class="msg-bubble">How many vacation days do I have left?</div>
+                                <div class="msg-time">Today, 09:02</div>
+                            </div>
+                            <div class="msg ai">
+                                <div class="msg-bubble">You have <strong>18 vacation days</strong> remaining out of your 25-day annual entitlement.</div>
+                                <div class="msg-card">
+                                    <div class="msg-card-title">Your Balance</div>
+                                    <div class="msg-card-row"><span>Vacation</span><span style="color:var(--accent)">18 / 25 days</span></div>
+                                    <div class="msg-card-row"><span>Sick leave</span><span style="color:var(--green)">17 / 20 days</span></div>
+                                    <div class="msg-card-row"><span>Personal</span><span style="color:var(--amber)">5 / 5 days</span></div>
+                                </div>
+                                <div class="msg-time">Today, 09:02</div>
+                            </div>
+                            <div class="msg user">
+                                <div class="msg-bubble">Can I take 5 days off starting August 20?</div>
+                                <div class="msg-time">Today, 09:05</div>
+                            </div>
+                            <div class="msg ai">
+                                <div class="msg-bubble">
+                                     <strong>August 20–26</strong> looks great! You have enough days and no team conflicts detected. Should I submit the request to your manager?
+                                </div>
+                                <div class="msg-card">
+                                    <div class="msg-card-title">Request Preview</div>
+                                    <div class="msg-card-row"><span>Type</span><span>Vacation</span></div>
+                                    <div class="msg-card-row"><span>Start</span><span>Aug 20, 2025 (Wed)</span></div>
+                                    <div class="msg-card-row"><span>End</span><span>Aug 26, 2025 (Tue)</span></div>
+                                    <div class="msg-card-row"><span>Working days</span><span>5 days</span></div>
+                                    <div class="msg-card-row"><span>Balance after</span><span style="color:var(--accent)">13 days left</span></div>
+                                    <div style="margin-top:10px;display:flex;gap:8px">
+                                        <button class="btn btn-primary" style="font-size:12px;padding:7px 14px" onclick="submitAiRequest()">Yes, submit it ✓</button>
+                                        <button class="btn btn-ghost" style="font-size:12px;padding:7px 14px">Edit dates</button>
+                                    </div>
+                                </div>
+                                <div class="msg-time">Today, 09:05</div>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <div class="chat-input-wrap">
+                                <input class="chat-input" id="chatInput" placeholder="Ask about your leave balance, submit a request…" onkeydown="if(event.key==='Enter')sendMsg()"/>
+                                <button class="chat-send-btn" onclick="sendMsg()">➤</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right panel -->
+                    <div style="display:flex;flex-direction:column;gap:16px">
+                        <div class="card">
+                            <div class="card-title" style="margin-bottom:12px">Quick actions</div>
+                            <div class="chat-suggestions">
+                                <div class="suggestion-chip" onclick="fillChat('How many days do I have left this year?')">Check my balance</div>
+                                <div class="suggestion-chip" onclick="fillChat('I want to take a vacation next week')">Request vacation</div>
+                                <div class="suggestion-chip" onclick="fillChat('Who is on leave this week?')">Who is away?</div>
+                                <div class="suggestion-chip" onclick="fillChat('What is the leave policy for sick days?')">Leave policy</div>
+                                <div class="suggestion-chip" onclick="fillChat('Show me my approved leaves this year')">My history</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title" style="margin-bottom:12px">Your snapshot</div>
+                            <div style="display:flex;flex-direction:column;gap:8px">
+                                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text2)">Vacation left</span><span style="font-weight:700;color:var(--accent)">18 days</span></div>
+                                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text2)">Next leave</span><span style="font-weight:700">Jul 14–18</span></div>
+                                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text2)">Pending</span><span style="font-weight:700;color:var(--amber)">1 request</span></div>
+                                <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text2)">Year expires</span><span style="font-weight:700">Dec 31, 2025</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REQUESTS -->
+            <div class="screen" id="screen-requests">
+                <div class="card" style="margin-bottom:16px">
+                    <div class="card-header">
+                        <div class="card-title">All My Leave Requests</div>
+                        <button class="btn btn-primary" style="font-size:12px;padding:7px 14px" onclick="openModal()">+ New Request</button>
+                    </div>
+                    <div class="requests-list">
+                        <div class="req-row">
+                            <div class="req-avatar" style="background:linear-gradient(135deg,#4f6ef7,#7c3aed)">MJ</div>
+                            <div><div class="req-name">Family Event</div><div class="req-type">Personal leave</div></div>
+                            <div class="req-dates">Aug 20 – Aug 22</div>
+                            <div class="req-days">3 days</div>
+                            <span class="badge badge-pending">Pending</span>
+                        </div>
+                        <div class="req-row">
+                            <div class="req-avatar" style="background:linear-gradient(135deg,#4f6ef7,#7c3aed)">MJ</div>
+                            <div><div class="req-name">Summer Vacation</div><div class="req-type">Annual leave</div></div>
+                            <div class="req-dates">Jul 14 – Jul 18</div>
+                            <div class="req-days">5 days</div>
+                            <span class="badge badge-approved">Approved</span>
+                        </div>
+                        <div class="req-row">
+                            <div class="req-avatar" style="background:linear-gradient(135deg,#4f6ef7,#7c3aed)">MJ</div>
+                            <div><div class="req-name">Dentist</div><div class="req-type">Sick leave</div></div>
+                            <div class="req-dates">Jun 3 – Jun 3</div>
+                            <div class="req-days">1 day</div>
+                            <span class="badge badge-approved">Approved</span>
+                        </div>
+                        <div class="req-row">
+                            <div class="req-avatar" style="background:linear-gradient(135deg,#4f6ef7,#7c3aed)">MJ</div>
+                            <div><div class="req-name">Easter Break</div><div class="req-type">Annual leave</div></div>
+                            <div class="req-dates">Apr 17 – Apr 21</div>
+                            <div class="req-days">3 days</div>
+                            <span class="badge badge-approved">Approved</span>
+                        </div>
+                        <div class="req-row">
+                            <div class="req-avatar" style="background:linear-gradient(135deg,#4f6ef7,#7c3aed)">MJ</div>
+                            <div><div class="req-name">Moving Day</div><div class="req-type">Personal leave</div></div>
+                            <div class="req-dates">Mar 10 – Mar 10</div>
+                            <div class="req-days">1 day</div>
+                            <span class="badge badge-rejected">Rejected</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MANAGER VIEW -->
+            <div class="screen" id="screen-manager">
+                <div class="manager-header">
+                    <div>
+                        <div style="font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Manager Dashboard</div>
+                        <div style="font-weight:800;font-size:20px;letter-spacing:-.025em">Pending Approvals</div>
+                        <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:2px">3 requests awaiting your decision</div>
+                    </div>
+                    <div style="display:flex;gap:12px">
+                        <div style="text-align:center"><div style="font-weight:800;font-size:28px;color:var(--amber)">3</div><div style="font-size:11px;color:rgba(255,255,255,.4)">Pending</div></div>
+                        <div style="text-align:center"><div style="font-weight:800;font-size:28px;color:var(--green)">12</div><div style="font-size:11px;color:rgba(255,255,255,.4)">Approved</div></div>
+                    </div>
+                </div>
+
+                <div class="grid-main">
+                    <div>
+                        <div class="card" style="margin-bottom:16px">
+                            <div class="card-header"><div class="card-title">Requires Action</div></div>
+                            <div class="pending-queue">
+                                <div class="pq-item" id="pq1">
+                                    <div class="req-avatar" style="background:linear-gradient(135deg,#10b981,#059669)">AN</div>
+                                    <div style="flex:1">
+                                        <div style="font-weight:600;font-size:13px">Ana Nikolić</div>
+                                        <div style="font-size:12px;color:var(--text2)">Vacation · Aug 4–8 · <strong>5 days</strong></div>
+                                        <div style="font-size:11px;color:var(--text3);margin-top:2px">Balance after: 15 days · No conflicts</div>
+                                    </div>
+                                    <div class="pq-actions">
+                                        <button class="btn-approve" onclick="approveReq('pq1','AN')">✓ Approve</button>
+                                        <button class="btn-reject" onclick="rejectReq('pq1')">✗ Reject</button>
+                                    </div>
+                                </div>
+                                <div class="pq-item" id="pq2">
+                                    <div class="req-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706)">SP</div>
+                                    <div style="flex:1">
+                                        <div style="font-weight:600;font-size:13px">Stefan Popović</div>
+                                        <div style="font-size:12px;color:var(--text2)">Personal · Jul 25 · <strong>1 day</strong></div>
+                                        <div style="font-size:11px;color:var(--text3);margin-top:2px">Balance after: 4 days · No conflicts</div>
+                                    </div>
+                                    <div class="pq-actions">
+                                        <button class="btn-approve" onclick="approveReq('pq2','SP')">✓ Approve</button>
+                                        <button class="btn-reject" onclick="rejectReq('pq2')">✗ Reject</button>
+                                    </div>
+                                </div>
+                                <div class="pq-item" id="pq3">
+                                    <div class="req-avatar" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">LM</div>
+                                    <div style="flex:1">
+                                        <div style="font-weight:600;font-size:13px">Lena Marković</div>
+                                        <div style="font-size:12px;color:var(--text2)">Vacation · Sep 1–5 · <strong>5 days</strong></div>
+                                        <div style="font-size:11px;color:var(--amber);margin-top:2px">⚠ 2 other team members on leave</div>
+                                    </div>
+                                    <div class="pq-actions">
+                                        <button class="btn-approve" onclick="approveReq('pq3','LM')">✓ Approve</button>
+                                        <button class="btn-reject" onclick="rejectReq('pq3')">✗ Reject</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card">
+                            <div class="card-title" style="margin-bottom:14px">Team Availability — July</div>
+                            <div class="team-rows">
+                                <div class="team-row" style="font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;padding:4px 0">
+                                    <span></span><span>Member</span><span>Status</span><span>Days left</span><span></span>
+                                </div>
+                                <div class="team-row">
+                                    <div class="req-avatar" style="background:linear-gradient(135deg,#4f6ef7,#7c3aed);width:26px;height:26px;font-size:9px">MJ</div>
+                                    <span style="font-size:12px;font-weight:600">Marko Janković</span>
+                                    <span class="team-avail avail-in">● In office</span>
+                                    <span style="font-size:12px;font-weight:700;color:var(--accent)">18d</span>
+                                    <span></span>
+                                </div>
+                                <div class="team-row">
+                                    <div class="req-avatar" style="background:linear-gradient(135deg,#10b981,#059669);width:26px;height:26px;font-size:9px">AN</div>
+                                    <span style="font-size:12px;font-weight:600">Ana Nikolić</span>
+                                    <span class="team-avail avail-out">● On leave</span>
+                                    <span style="font-size:12px;font-weight:700">15d</span>
+                                    <span></span>
+                                </div>
+                                <div class="team-row">
+                                    <div class="req-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706);width:26px;height:26px;font-size:9px">SP</div>
+                                    <span style="font-size:12px;font-weight:600">Stefan Popović</span>
+                                    <span class="team-avail avail-leave">● Sick</span>
+                                    <span style="font-size:12px;font-weight:700">8d</span>
+                                    <span></span>
+                                </div>
+                                <div class="team-row">
+                                    <div class="req-avatar" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);width:26px;height:26px;font-size:9px">LM</div>
+                                    <span style="font-size:12px;font-weight:600">Lena Marković</span>
+                                    <span class="team-avail avail-in">● In office</span>
+                                    <span style="font-size:12px;font-weight:700;color:var(--accent)">22d</span>
+                                    <span></span>
+                                </div>
+                                <div class="team-row">
+                                    <div class="req-avatar" style="background:linear-gradient(135deg,#06b6d4,#0284c7);width:26px;height:26px;font-size:9px">BV</div>
+                                    <span style="font-size:12px;font-weight:600">Boris Vesić</span>
+                                    <span class="team-avail avail-in">● In office</span>
+                                    <span style="font-size:12px;font-weight:700;color:var(--accent)">20d</span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TEAM OVERVIEW -->
+            <div class="screen" id="screen-team">
+                <div class="grid-4" style="margin-bottom:20px">
+                    <div class="stat-card green"><div class="stat-icon icon-bg-green"></div><div class="stat-val">14</div><div class="stat-label">Team members</div></div>
+                    <div class="stat-card blue"><div class="stat-icon icon-bg-blue"></div><div class="stat-val">12</div><div class="stat-label">Available today</div></div>
+                    <div class="stat-card amber"><div class="stat-icon icon-bg-amber"></div><div class="stat-val">2</div><div class="stat-label">On leave</div></div>
+                    <div class="stat-card red"><div class="stat-icon icon-bg-red"></div><div class="stat-val">86%</div><div class="stat-label">Availability rate</div></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><div class="card-title">Full Team — Leave Summary</div></div>
+                    <div class="requests-list">
+                        <div class="req-row" style="grid-template-columns:36px 1fr 80px 80px 80px 80px">
+                            <span></span>
+                            <span style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase">Name</span>
+                            <span style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase">Vacation</span>
+                            <span style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase">Sick</span>
+                            <span style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase">Status</span>
+                            <span></span>
+                        </div>
+                        <div class="req-row" style="grid-template-columns:36px 1fr 80px 80px 80px 80px">
+                            <div class="req-avatar" style="background:linear-gradient(135deg,#4f6ef7,#7c3aed)">MJ</div>
+                            <div><div class="req-name">Marko Janković</div><div class="req-type">Software Engineer</div></div>
+                            <span style="font-size:13px;font-weight:700;color:var(--accent)">18d</span>
+                            <span style="font-size:13px;font-weight:700">17d</span>
+                            <span class="badge badge-approved" style="font-size:10px">Active</span>
+                            <span></span>
+                        </div>
+                        <div class="req-row" style="grid-template-columns:36px 1fr 80px 80px 80px 80px">
+                            <div class="req-avatar" style="background:linear-gradient(135deg,#10b981,#059669)">AN</div>
+                            <div><div class="req-name">Ana Nikolić</div><div class="req-type">Product Designer</div></div>
+                            <span style="font-size:13px;font-weight:700;color:var(--accent)">15d</span>
+                            <span style="font-size:13px;font-weight:700">20d</span>
+                            <span class="badge badge-pending" style="font-size:10px">On leave</span>
+                            <span></span>
+                        </div>
+                        <div class="req-row" style="grid-template-columns:36px 1fr 80px 80px 80px 80px">
+                            <div class="req-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706)">SP</div>
+                            <div><div class="req-name">Stefan Popović</div><div class="req-type">Backend Developer</div></div>
+                            <span style="font-size:13px;font-weight:700;color:var(--amber)">8d</span>
+                            <span style="font-size:13px;font-weight:700">14d</span>
+                            <span class="badge badge-rejected" style="font-size:10px">Sick</span>
+                            <span></span>
+                        </div>
+                        <div class="req-row" style="grid-template-columns:36px 1fr 80px 80px 80px 80px">
+                            <div class="req-avatar" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">LM</div>
+                            <div><div class="req-name">Lena Marković</div><div class="req-type">QA Engineer</div></div>
+                            <span style="font-size:13px;font-weight:700;color:var(--accent)">22d</span>
+                            <span style="font-size:13px;font-weight:700">20d</span>
+                            <span class="badge badge-approved" style="font-size:10px">Active</span>
+                            <span></span>
+                        </div>
+                        <div class="req-row" style="grid-template-columns:36px 1fr 80px 80px 80px 80px">
+                            <div class="req-avatar" style="background:linear-gradient(135deg,#06b6d4,#0284c7)">BV</div>
+                            <div><div class="req-name">Boris Vesić</div><div class="req-type">DevOps</div></div>
+                            <span style="font-size:13px;font-weight:700;color:var(--accent)">20d</span>
+                            <span style="font-size:13px;font-weight:700">19d</span>
+                            <span class="badge badge-approved" style="font-size:10px">Active</span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFILE  -->
+            <div class="screen" id="screen-profile">
+                <div class="profile-hero">
+                    <div class="profile-avatar">MJ</div>
+                    <div>
+                        <div class="profile-name">Marko Janković</div>
+                        <div class="profile-meta">Software Engineer · Engineering Team · Joined Feb 2022</div>
+                        <div style="display:flex;gap:12px;margin-top:12px">
+                            <span class="badge badge-approved">Active</span>
+                            <span style="font-size:12px;color:rgba(255,255,255,.5)">📧 marko.jankovic@company.com</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-ghost" style="margin-left:auto">Edit Profile</button>
+                </div>
+
+                <div class="grid-4" style="margin-bottom:20px">
+                    <div class="stat-card blue"><div class="stat-icon icon-bg-blue"></div><div class="stat-val">18</div><div class="stat-label">Vacation remaining</div></div>
+                    <div class="stat-card green"><div class="stat-icon icon-bg-green"></div><div class="stat-val">7</div><div class="stat-label">Days taken</div></div>
+                    <div class="stat-card amber"><div class="stat-icon icon-bg-amber"></div><div class="stat-val">3</div><div class="stat-label">Sick days used</div></div>
+                    <div class="stat-card"><div class="stat-icon icon-bg-blue"></div><div class="stat-val">5</div><div class="stat-label">Total requests</div></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><div class="card-title">Leave History 2025</div></div>
+                    <div class="history-list">
+                        <div class="hist-row" style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;grid-template-columns:100px 1fr 100px 60px auto">
+                            <span>Date</span><span>Type</span><span>Duration</span><span>Days</span><span>Status</span>
+                        </div>
+                        <div class="hist-row">
+                            <span class="hist-date">Aug 20–22</span>
+                            <span style="font-size:13px">Family Event</span>
+                            <span style="font-size:12px;color:var(--text2)">Personal leave</span>
+                            <span style="font-weight:700">3d</span>
+                            <span class="badge badge-pending">Pending</span>
+                        </div>
+                        <div class="hist-row">
+                            <span class="hist-date">Jul 14–18</span>
+                            <span style="font-size:13px">Summer Vacation</span>
+                            <span style="font-size:12px;color:var(--text2)">Annual leave</span>
+                            <span style="font-weight:700">5d</span>
+                            <span class="badge badge-approved">Approved</span>
+                        </div>
+                        <div class="hist-row">
+                            <span class="hist-date">Jun 3</span>
+                            <span style="font-size:13px">Dentist</span>
+                            <span style="font-size:12px;color:var(--text2)">Sick leave</span>
+                            <span style="font-weight:700">1d</span>
+                            <span class="badge badge-approved">Approved</span>
+                        </div>
+                        <div class="hist-row">
+                            <span class="hist-date">Apr 17–21</span>
+                            <span style="font-size:13px">Easter Break</span>
+                            <span style="font-size:12px;color:var(--text2)">Annual leave</span>
+                            <span style="font-weight:700">3d</span>
+                            <span class="badge badge-approved">Approved</span>
+                        </div>
+                        <div class="hist-row">
+                            <span class="hist-date">Mar 10</span>
+                            <span style="font-size:13px">Moving Day</span>
+                            <span style="font-size:12px;color:var(--text2)">Personal leave</span>
+                            <span style="font-weight:700">1d</span>
+                            <span class="badge badge-rejected">Rejected</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CALENDAR -->
+            <div class="screen" id="screen-calendar">
+                <div class="grid-main">
+                    <div class="card" style="min-height:500px">
+                        <div class="card-header">
+                            <div class="cal-month" style="font-size:16px">July 2025</div>
+                            <div style="display:flex;gap:6px">
+                                <button class="cal-nav-btn">‹ Prev</button>
+                                <button class="cal-nav-btn">Next ›</button>
+                            </div>
+                        </div>
+                        <div class="cal-grid" style="gap:6px">
+                            <div class="cal-header-cell">Monday</div>
+                            <div class="cal-header-cell">Tuesday</div>
+                            <div class="cal-header-cell">Wednesday</div>
+                            <div class="cal-header-cell">Thursday</div>
+                            <div class="cal-header-cell">Friday</div>
+                            <div class="cal-header-cell">Saturday</div>
+                            <div class="cal-header-cell">Sunday</div>
+                            <div class="cal-cell other-month" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">30</div>
+                            <div class="cal-cell today" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">1</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">2</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">3</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">4</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;background:var(--surface2);color:var(--text3);align-items:flex-start;padding:6px">5</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;background:var(--surface2);color:var(--text3);align-items:flex-start;padding:6px">6</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">7</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">8</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">9</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">10</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">11</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;background:var(--surface2);color:var(--text3);align-items:flex-start;padding:6px">12</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;background:var(--surface2);color:var(--text3);align-items:flex-start;padding:6px">13</div>
+                            <!-- Leave week -->
+                            <div class="cal-cell leave-day" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px;border-radius:12px 0 0 12px">14<div style="font-size:9px;color:var(--green);margin-top:auto">Vacation</div></div>
+                            <div class="cal-cell leave-day" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px;border-radius:0">15</div>
+                            <div class="cal-cell leave-day" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px;border-radius:0">16</div>
+                            <div class="cal-cell leave-day" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px;border-radius:0">17</div>
+                            <div class="cal-cell leave-day" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px;border-radius:0 12px 12px 0">18</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;background:var(--surface2);color:var(--text3);align-items:flex-start;padding:6px">19</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;background:var(--surface2);color:var(--text3);align-items:flex-start;padding:6px">20</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">21</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">22</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">23</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">24</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">25<div style="font-size:9px;color:var(--amber);margin-top:auto">SP: personal</div></div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;background:var(--surface2);color:var(--text3);align-items:flex-start;padding:6px">26</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;background:var(--surface2);color:var(--text3);align-items:flex-start;padding:6px">27</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">28</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">29</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">30</div>
+                            <div class="cal-cell" style="aspect-ratio:unset;min-height:60px;align-items:flex-start;padding:6px">31</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:16px">
+                        <div class="card">
+                            <div class="card-title" style="margin-bottom:12px">July Events</div>
+                            <div style="display:flex;flex-direction:column;gap:8px">
+                                <div style="padding:10px;background:rgba(16,185,129,.08);border-left:3px solid var(--green);border-radius:0 8px 8px 0">
+                                    <div style="font-size:12px;font-weight:700;color:var(--green)">Jul 14–18</div>
+                                    <div style="font-size:13px;font-weight:600;margin-top:1px">Summer Vacation</div>
+                                    <div style="font-size:11px;color:var(--text2)">Marko Janković</div>
+                                </div>
+                                <div style="padding:10px;background:rgba(16,185,129,.08);border-left:3px solid var(--green);border-radius:0 8px 8px 0">
+                                    <div style="font-size:12px;font-weight:700;color:var(--green)">Jul 1–8</div>
+                                    <div style="font-size:13px;font-weight:600;margin-top:1px">Beach Vacation</div>
+                                    <div style="font-size:11px;color:var(--text2)">Ana Nikolić</div>
+                                </div>
+                                <div style="padding:10px;background:var(--amber-bg);border-left:3px solid var(--amber);border-radius:0 8px 8px 0">
+                                    <div style="font-size:12px;font-weight:700;color:var(--amber)">Jul 25</div>
+                                    <div style="font-size:13px;font-weight:600;margin-top:1px">Personal Day</div>
+                                    <div style="font-size:11px;color:var(--text2)">Stefan Popović · Pending</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title" style="margin-bottom:12px">Legend</div>
+                            <div style="display:flex;flex-direction:column;gap:8px">
+                                <div style="display:flex;align-items:center;gap:8px;font-size:12px"><span style="width:14px;height:14px;border-radius:3px;background:var(--accent);display:inline-block"></span>Today</div>
+                                <div style="display:flex;align-items:center;gap:8px;font-size:12px"><span style="width:14px;height:14px;border-radius:3px;background:rgba(16,185,129,.18);display:inline-block"></span>Approved leave</div>
+                                <div style="display:flex;align-items:center;gap:8px;font-size:12px"><span style="width:14px;height:14px;border-radius:3px;background:var(--amber-bg);display:inline-block"></span>Pending leave</div>
+                                <div style="display:flex;align-items:center;gap:8px;font-size:12px"><span style="width:14px;height:14px;border-radius:3px;background:var(--surface2);display:inline-block"></span>Weekend</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- NOTIFICATIONS PANEL -->
+<div class="notif-panel" id="notifPanel">
+    <div class="notif-header">
+        <h4>Notifications</h4>
+        <span class="notif-clear">Mark all read</span>
+    </div>
+    <div class="notif-list">
+        <div class="notif-item unread">
+            <div class="notif-dot-unread"></div>
+            <div class="notif-content">
+                <p>Your leave request for <strong>Aug 20–22</strong> is under review.</p>
+                <time>2 min ago</time>
+            </div>
+        </div>
+        <div class="notif-item unread">
+            <div class="notif-dot-unread"></div>
+            <div class="notif-content">
+                <p><strong>Ana Nikolić</strong> submitted a leave request — pending your approval.</p>
+                <time>1 hour ago</time>
+            </div>
+        </div>
+        <div class="notif-item">
+            <div style="width:7px;flex-shrink:0"></div>
+            <div class="notif-content">
+                <p>Your <strong>Summer Vacation</strong> (Jul 14–18) was approved ✓</p>
+                <time>Yesterday</time>
+            </div>
+        </div>
+        <div class="notif-item">
+            <div style="width:7px;flex-shrink:0"></div>
+            <div class="notif-content">
+                <p>Reminder: You have <strong>18 vacation days</strong> remaining in 2025.</p>
+                <time>3 days ago</time>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NEW REQUEST MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>New Leave Request</h3>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label">Leave Type</label>
+                <div class="leave-types-grid">
+                    <div class="leave-type-btn sel" onclick="selectType(this)">
+                        <span class="ltype-name">Vacation</span>
+                    </div>
+                    <div class="leave-type-btn" onclick="selectType(this)">
+                        <span class="ltype-name">Sick Leave</span>
+                    </div>
+                    <div class="leave-type-btn" onclick="selectType(this)">
+                        <span class="ltype-name">Personal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group" style="margin-bottom:0">
+                    <label class="form-label">Start Date</label>
+                    <input type="date" class="form-control" value="2025-08-20"/>
+                </div>
+                <div class="form-group" style="margin-bottom:0">
+                    <label class="form-label">End Date</label>
+                    <input type="date" class="form-control" value="2025-08-22"/>
+                </div>
+            </div>
+            <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:10px 14px;margin-top:14px;font-size:12px;color:var(--text2)">
+                📋 <strong style="color:var(--text)">3 working days</strong> · Balance after: <strong style="color:var(--accent)">15 days</strong>
+            </div>
+            <div class="form-group" style="margin-top:14px;margin-bottom:0">
+                <label class="form-label">Note (optional)</label>
+                <textarea class="form-control" rows="2" placeholder="Add a note for your manager…" style="resize:none"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="submitRequest()">Submit Request</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
