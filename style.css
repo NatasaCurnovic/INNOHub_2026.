@@ -526,12 +526,3 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--b
     color:var(--text);font-size:11px;white-space:nowrap;
     padding:4px 8px;border-radius:6px;pointer-events:none;z-index:200;
 }
-
-/* ─── RESPONSIVE ─── */
-@media(max-width:900px){
-    .sidebar{display:none}
-    .grid-4{grid-template-columns:repeat(2,1fr)}
-    .grid-main{grid-template-columns:1fr}
-    .chat-layout{grid-template-columns:1fr}
-    .chat-suggestions{display:none}
-}
